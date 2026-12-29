@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musicode • Новая версия</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1c20;color:#fafafa;font:15px 'Segoe UI',sans-serif}main{max-width:1280px;padding:24px;margin:auto}header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}b{font-size:30px;letter-spacing:-1.4px}b:before{content:'▮▍▏';color:#83edd7;font-size:23px;margin-right:6px}button{background:#292b31;color:#eee;border:0;padding:10px 15px;border-radius:30px;cursor:pointer;font:inherit}button.on{background:#e4e7ee;color:#101114}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}iframe{width:100%;height:826px;border:1px solid #45464a;border-radius:34px;background:#000}p{color:#c6c6ca;text-align:center}section.one{grid-template-columns:minmax(0,396px);justify-content:center}@media(max-width:1100px){section{grid-template-columns:minmax(0,396px);justify-content:center}header{justify-content:center}}@media(max-width:500px){main{padding:6px}button{padding:6px 10px;font-size:13px}header{margin:6px auto 10px}b{font-size:22px}iframe{height:92svh;min-height:690px;border-radius:20px}}
+</style><main><header><b>musicode</b><nav></nav></header><section></section><p>Макет без звука · Пробные данные · Нажми на обложку, чтобы увидеть текст</p></main>
+<script>
+let names=['Обзор','Библиотека','Плеер','Очереди','Звук','Настройки','Первый запуск','Виджеты']
+function show(i){document.querySelector('section').className=i?'one':'';document.querySelector('section').innerHTML=(i?[i]:[1,2,4]).map(n=>'<iframe title="'+names[n]+'" src="phone.html#'+n+'"></iframe>').join('');document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i==j))}
+names.forEach((s,i)=>{let b=document.createElement('button');b.innerText=s;b.onclick=()=>show(i);document.querySelector('nav').append(b)});show(0)
+</script></html>
